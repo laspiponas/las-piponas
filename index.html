@@ -217,6 +217,17 @@
     color: var(--ink-soft);
   }
 
+  .min-note{
+    background: var(--blush);
+    color: var(--magenta-dark);
+    font-weight: 600;
+    font-size: 14.5px;
+    text-align: center;
+    border-radius: 999px;
+    padding: 10px 16px;
+    margin: 14px 0 4px;
+  }
+
   .combo-note{
     font-size: 12px;
     color: var(--ink-soft);
@@ -429,10 +440,11 @@
   </section>
 
   <section class="category hidden" id="dulces">
+    <p class="min-note">Cantidad mínima: 1 docena</p>
     <div id="dulces-list"></div>
   </section>
 
-  <p class="note">Salados y dulces se piden por docena o media docena. Para la opción de salsas para acompañar un asado, consultanos por WhatsApp.</p>
+  <p class="note">Salados y dulces se piden por docena o media docena (dulces: cantidad mínima 1 docena). Para la opción de salsas para acompañar un asado, consultanos por WhatsApp.</p>
 </div>
 
 <footer class="summary">
@@ -451,42 +463,70 @@
 <script>
   const productos = {
     salados: [
-      { n: "Medialuna jamón y queso", p: 22000 },
-      { n: "Fosforito jamón y queso", p: 12000 },
-      { n: "Sandwichito jamón y queso", p: 16000 },
-      { n: "Sandwichito salame y queso", p: 16000 },
-      { n: "Sandwichito crudo, queso, rúcula y tomate", p: 18000 },
-      { n: "Bocadito de tortilla", p: 15000 },
-      { n: "Salchichita envuelta", p: 14000 },
-      { n: "Pizzeta mozzarella", p: 12000 },
-      { n: "Pizzeta mozzarella y jamón", p: 13000 },
-      { n: "Pizzeta mozzarella, tomate y orégano", p: 13000 },
-      { n: "Pizzeta fugazzeta", p: 15000 },
-      { n: "Mini burguer carne o pollo c/cheddar", p: 24000 },
-      { n: "Mini burguer carne o pollo con jamón y queso", p: 24000 },
-      { n: "Empanaditas de carne o pollo", p: 16000 },
-      { n: "Empanaditas jamón y mozzarella", p: 15000 },
-      { n: "Canastitas capresse / cebolla / roquefort / choclo", p: 15000 },
-      { n: "Pinchos capresse", p: 14000 },
-      { n: "Pinchos picada", p: 15000 },
-      { n: "Pinchos berenjena asada, tomate y queso", p: 14000 },
-      { n: "Sandwichito pollo, rúcula, tomate y queso", p: 22000 },
-      { n: "Sandwichito de milanesa ternera o pollo (surtidos)", p: 24000 },
-      { n: "Sandwichito milanesa de berenjena", p: 20000 },
-      { n: "Albondiguita de carne o pollo", p: 16000 },
-      { n: "Buñuelitos de espinaca", p: 15000 },
-      { n: "Mini ensaladitas (Caesar, mixta, a elección)", p: 20000 },
-      { n: "Arrolladito pionono primavera", p: 16000 },
-      { n: "Mini wraps jamón, queso, huevo, tomate", p: 16000 },
-      { n: "Mini wraps Caesar", p: 16000 },
-      { n: "Brusqueta jamón crudo y huevo", p: 15000 },
-      { n: "Mozzarelitas rebozadas", p: 18000 },
-      { n: "Brochette de pollo, cebolla y morrón", p: 15000 },
+      { n: "Medialuna jamón y queso", p: 26000, h: 15000 },
+      { n: "Fosforito jamón y queso", p: 18000 },
+      { n: "Sandwichito jamón y queso", p: 20000 },
+      { n: "Sandwichito salame y queso", p: 20000 },
+      { n: "Sandwichito crudo, queso, rúcula y tomate", p: 22000 },
+      { n: "Sandwichito queso y berenjena", p: 20000 },
+      { n: "Sandwichito de queso, tomate y aceituna", p: 20000 },
+      { n: "Bocadito de tortilla", p: 20000 },
+      { n: "Salchichita envuelta", p: 18000 },
+      { n: "Pizzeta mozzarella", p: 16000 },
+      { n: "Pizzeta mozzarella y jamón", p: 16000 },
+      { n: "Pizzeta mozzarella, tomate y orégano", p: 16000 },
+      { n: "Pizzeta fugazzeta", p: 20000 },
+      { n: "Mini burguer carne con cheddar", p: 28000 },
+      { n: "Mini burguer carne con jamón y queso", p: 28000 },
+      { n: "Mini burguer carne con lechuga y tomate", p: 28000 },
+      { n: "Mini burguer pollo con cheddar", p: 28000 },
+      { n: "Mini burguer pollo con jamón y queso", p: 28000 },
+      { n: "Mini burguer pollo con lechuga y tomate", p: 28000 },
+      { n: "Empanaditas de carne", p: 20000 },
+      { n: "Empanaditas de pollo", p: 20000 },
+      { n: "Empanaditas jamón y mozzarella", p: 20000 },
+      { n: "Canastitas capresse", p: 20000 },
+      { n: "Canastitas cebolla y mozzarella", p: 20000 },
+      { n: "Canastitas roquefort y mozzarella", p: 20000 },
+      { n: "Canastitas roquefort, mozzarella y jamón", p: 20000 },
+      { n: "Canastitas choclo, mozzarella y cebolla", p: 20000 },
+      { n: "Canastitas de zapallito", p: 20000 },
+      { n: "Pinchos capresse", p: 18000 },
+      { n: "Pinchos picada", p: 20000 },
+      { n: "Pinchos berenjena asada, tomate y queso", p: 18000 },
+      { n: "Sandwichito pollo, rúcula, tomate y queso", p: 26000, h: 14000 },
+      { n: "Sandwichito de milanesa de ternera (surtidos)", p: 28000 },
+      { n: "Sandwichito de milanesa de pollo (surtidos)", p: 28000 },
+      { n: "Sandwichito milanesa de berenjena (surtidos)", p: 22000 },
+      { n: "Albondiguitas de carne", p: 18000 },
+      { n: "Albondiguitas de pollo", p: 18000 },
+      { n: "Nuggets de pollo", p: 15000 },
+      { n: "Bocaditos de espinaca", p: 20000 },
+      { n: "Ensaladita Caesar", p: 24000 },
+      { n: "Ensaladita mixta (lechuga, tomate y cebolla)", p: 24000 },
+      { n: "Ensaladita de tomate, zanahoria y huevo", p: 24000 },
+      { n: "Arrolladito primavera", p: 18000, h: 10000 },
+      { n: "Mini wraps jamón, queso, huevo, tomate", p: 20000 },
+      { n: "Mini wraps Caesar", p: 20000 },
+      { n: "Wrap flor de queso, cantimpalo y tomate", p: 20000 },
+      { n: "Brusqueta jamón crudo y huevo", p: 16000 },
+      { n: "Mozzarelitas rebozadas", p: 22000 },
+      { n: "Brochette de pollo, cebolla y morrón", p: 18000 },
     ],
     dulces: [
-      { n: "Bocadito brownie / limón", p: 28000 },
-      { n: "Shot oreo / chocotorta / lemon pie / cheesecake", p: 40000 },
-      { n: "Arrolladito dulce de leche", p: 25000 },
+      { n: "Bocadito brownie", p: 28000 },
+      { n: "Bocadito de limón", p: 28000 },
+      { n: "Arrolladito dulce de leche", p: 26000 },
+      { n: "Shot Oreo", p: 40000 },
+      { n: "Shot Chocotorta", p: 40000 },
+      { n: "Shot Lemon pie", p: 40000 },
+      { n: "Shot Cheesecake", p: 40000 },
+      { n: "Shot Tiramisú", p: 40000 },
+      { n: "Shot Saludable (yogur natural y frutas de estación)", p: 40000 },
+      { n: "Shot Balcarce (pionono, crema, dulce de leche, merenguitos y frutos secos)", p: 40000 },
+      { n: "Shot Imperial (pionono, crema, merenguitos y duraznos en almíbar)", p: 40000 },
+      { n: "Shot Postre Flan (vainillas remojadas en café, flan, dulce de leche y crema)", p: 40000 },
+      { n: "Shot Banana y vainilla", p: 40000 },
     ]
   };
 
@@ -499,7 +539,7 @@
         "data:image/jpeg;base64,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"
       ],
       nombre: "Evento merienda",
-      precio: 140000,
+      precio: 160000,
       bocados: 78,
       items: [
         "12 sandwichitos jamón y queso — 12 jamón crudo, queso, tomate y rúcula",
@@ -517,7 +557,7 @@
         "data:image/jpeg;base64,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"
       ],
       nombre: "Mediodía o noche #1",
-      precio: 140000,
+      precio: 160000,
       bocados: 90,
       items: [
         "12 sandwichitos jamón y queso — 12 jamón crudo, queso, rúcula y tomate — 12 salame y queso",
@@ -535,7 +575,7 @@
         "data:image/jpeg;base64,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"
       ],
       nombre: "Mediodía o noche #2",
-      precio: 150000,
+      precio: 170000,
       bocados: 115,
       items: [
         "10 sandwichitos jamón y queso — 10 jamón crudo, queso, rúcula y tomate — 10 salame y queso",
@@ -554,10 +594,11 @@
         "data:image/jpeg;base64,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"
       ],
       nombre: "Mediodía o noche #3",
-      precio: 160000,
-      bocados: 109,
+      precio: 170000,
+      bocados: 119,
       items: [
-        "15 albondiguitas o buñuelos de espinaca",
+        "15 albondiguitas",
+        "10 buñuelos de espinaca",
         "12 pinchos capresse / berenjena asada, queso y tomate o picada",
         "10 sandwichitos de pollo, rúcula y tomate",
         "15 sandwichitos de milanesa de carne o pollo surtidos",
@@ -632,7 +673,7 @@
       row.innerHTML = `
         <div class="item-info">
           <div class="item-name">${prod.n}</div>
-          <div class="item-price">½ docena ${fmt(prod.p / 2)} · docena ${fmt(prod.p)}</div>
+          <div class="item-price"><span style="white-space:nowrap">½ docena ${fmt(prod.h ?? prod.p / 2)}</span> · <span style="white-space:nowrap">docena ${fmt(prod.p)}</span></div>
         </div>
         <div class="stepper">
           <button aria-label="Restar" onclick="changeQty('${id}', -0.5)">−</button>
@@ -668,10 +709,15 @@
     updateTotal();
   }
 
+  function subtotalItem(item){
+    const enteras = Math.floor(item.qty); const media = item.qty % 1 !== 0;
+    return enteras * item.p + (media ? (item.h ?? item.p / 2) : 0);
+  }
+
   function updateTotal(){
     let total = 0;
     Object.values(comboCart).forEach(combo => { total += combo.qty * combo.precio; });
-    Object.values(cart).forEach(item => { total += item.qty * item.p; });
+    Object.values(cart).forEach(item => { total += subtotalItem(item); });
     const amountEl = document.getElementById('total-amount');
     amountEl.textContent = fmt(total);
     amountEl.classList.toggle('zero', total === 0);
@@ -693,7 +739,7 @@
 
     Object.values(cart).forEach(item => {
       if (item.qty > 0){
-        const subtotal = item.qty * item.p;
+        const subtotal = subtotalItem(item);
         total += subtotal;
         lines.push(`• ${fmtQtyTexto(item.qty)} de ${item.n} — ${fmt(subtotal)}`);
       }
